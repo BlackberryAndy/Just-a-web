@@ -9,23 +9,23 @@ document.addEventListener("DOMContentLoaded", () => {
   const defaultPlaylist = [
     {
       id: 1,
-      title: "Vintage Melody",
-      artist: "Artist A",
-      desc: "Giai điệu hoài niệm phong cách cổ điển.",
-      youtubeUrl: "https://www.youtube.com/watch?v=5qap5aO4i9A",
-      storyUrl: "https://truyenfull.vn/",
-      coverUrl: "https://picsum.photos/id/1018/100/100",
-      content: `<h2>Vintage Melody</h2><p><strong>Tác giả:</strong> Artist A</p><hr style="margin:10px 0; border-color: #8c7662"><p>Một bài hát mang đậm hơi thở thập niên 80, mở đầu bằng tiếng guitar mộc mạc.</p>`
+      title: "Heart Scents",
+      artist: "by Anonymous",
+      desc: "Guilliman the Hamster.",
+      youtubeUrl: "https://youtu.be/YYizBkv8ODA?si=uOiy7LEPOiAt5d9g",
+      storyUrl: "https://archiveofourown.org/works/71762231/chapters/186792936/",
+      coverUrl: "https://i.pinimg.com/736x/65/5d/68/655d68391eb05dc2a4246ab8ebf4d922.jpg",
+      content: `<h2>Heart Scents</h2><p><strong>Tác giả:</strong> Anonymous</p><hr style="margin:10px 0; border-color: #8c7662"><p>Comission từ tầng sâu nhất của 18 tầng địa ngục.</p>`
     },
     {
       id: 2,
-      title: "Retro Journal Track",
-      artist: "Artist B",
-      desc: "Nhạc nền hoàn hảo cho buổi chiều đọc sách.",
-      youtubeUrl: "https://www.youtube.com/watch?v=DWcJFNfaw9c",
-      storyUrl: "https://metruyencv.com/",
-      coverUrl: "https://picsum.photos/id/1025/100/100",
-      content: `<h2>Retro Journal Track</h2><p><strong>Tác giả:</strong> Artist B</p><hr style="margin:10px 0; border-color: #8c7662"><p>Những nốt piano êm dịu giúp bạn thả hồn vào từng trang nhật ký cũ.</p>`
+      title: "Demetrian Titus Fanfic (GxTxC)",
+      artist: "Sorasoraka",
+      desc: "Trôn có lài Titus, anh xuống địa ngục trước đây mấy con vk.",
+      youtubeUrl: "https://youtu.be/z_6KKh8LEVo?si=Bp25HNhaMmTtp2W-",
+      storyUrl: "https://archiveofourown.org/works/87242376/chapters/231069656/",
+      coverUrl: "https://i.pinimg.com/736x/b2/93/dc/b293dcf86d0f4454b9bdf7bffb9a7e18.jpg",
+      content: `<h2>Demetrian Titus Fanfic (GxTxC)</h2><p><strong>Tác giả:</strong> Sorasoraka</p><hr style="margin:10px 0; border-color: #8c7662"><p>Trôn có lài Titus, anh xuống địa ngục trước đây mấy con vk.</p>`
     }
   ];
 
