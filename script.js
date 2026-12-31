@@ -1,190 +1,129 @@
-let player;
-let isPlaying = false;
-let progressInterval;
-
-// Key lưu trữ trong localStorage
-const STORAGE_KEY = 'yt_player_state';
-
-// 1. Tối ưu Regex hỗ trợ đầy đủ các dạng link
-function getYouTubeVideoId(url) {
-  if (!url) return null;
-  const regExp = /^.*(?:youtu\.be\/|v\/|u\/\w\/|embed\/|shorts\/|watch\?v=|&v=)([^#&?]*).*/;
-  const match = url.match(regExp);
-  return (match && match[1].length === 11) ? match[1] : null;
-}
-
-// 2. Lưu trạng thái hiện tại vào LocalStorage
-function savePlayerState() {
-  if (!player || typeof player.getVideoData !== 'function') return;
+document.addEventListener('DOMContentLoaded', () => {
   
-  const videoData = player.getVideoData();
-  const videoId = videoData ? videoData.video_id : null;
+  // 1. CHỌN NGÀY TRONG TUẦN
+  const dayDots = document.querySelectorAll('.day-dot');
+  dayDots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      dayDots.forEach(d => d.classList.remove('active'));
+      dot.classList.add('active');
+      saveData();
+    });
+  });
 
-  if (videoId) {
-    const state = {
-      videoId: videoId,
-      currentTime: typeof player.getCurrentTime === 'function' ? player.getCurrentTime() : 0,
-      isPlaying: isPlaying,
-      title: document.getElementById('song-title')?.textContent || "YouTube Audio Track",
-      artist: document.getElementById('song-artist')?.textContent || `ID: ${videoId}`
-    };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  }
-}
+  // 2. CHỌN MOOD
+  const moodEmojis = document.querySelectorAll('.header-emoji');
+  moodEmojis.forEach(emoji => {
+    emoji.addEventListener('click', () => {
+      moodEmojis.forEach(e => e.classList.remove('active'));
+      emoji.classList.add('active');
+      saveData();
+    });
+  });
 
-// 3. Xử lý trạng thái Player
-function onPlayerStateChange(event) {
-  const playPauseBtn = document.getElementById('play-pause-btn');
+  // 3. TRACKER NƯỚC
+  const glasses = document.querySelectorAll('.glass-icon');
+  glasses.forEach((glass, index) => {
+    glass.addEventListener('click', () => {
+      const isFilled = glass.classList.contains('active');
+      glasses.forEach((g, idx) => {
+        if (idx <= index) {
+          if (isFilled && idx === index) g.classList.remove('active');
+          else g.classList.add('active');
+        } else {
+          g.classList.remove('active');
+        }
+      });
+      saveData();
+    });
+  });
 
-  if (event.data === YT.PlayerState.PLAYING) {
-    isPlaying = true;
-    if (playPauseBtn) playPauseBtn.textContent = '⏸';
-    startProgressBar();
-  } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
-    isPlaying = false;
-    if (playPauseBtn) playPauseBtn.textContent = '▶';
-    clearInterval(progressInterval);
-  }
-  
-  savePlayerState();
-}
+  // 4. XỬ LÝ TẢI HÌNH ẢNH UP LOAD
+  const imgInput = document.getElementById('img-input');
+  const imgPreview = document.getElementById('image-preview');
 
-// 4. Khởi tạo YouTube Player API & Khôi phục bài hát đã lưu
-function onYouTubeIframeAPIReady() {
-  player = new YT.Player('yt-player-container', {
-    height: '0',
-    width: '0',
-    playerVars: {
-      'autoplay': 0,
-      'controls': 0
-    },
-    events: {
-      'onReady': onPlayerReady,
-      'onStateChange': onPlayerStateChange
+  imgInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const base64Img = event.target.result;
+        imgPreview.innerHTML = `<img src="${base64Img}" alt="Uploaded image">`;
+        saveData();
+      };
+      reader.readAsDataURL(file);
     }
   });
-}
 
-function onPlayerReady(event) {
-  // Khôi phục bài hát từ LocalStorage nếu có
-  const savedState = JSON.parse(localStorage.getItem(STORAGE_KEY));
-  if (savedState && savedState.videoId) {
-    updateUI(savedState.videoId, savedState.title, savedState.artist);
-    
-    // Nạp lại video và tua tới thời gian cũ
-    player.cueVideoById({
-      videoId: savedState.videoId,
-      startSeconds: savedState.currentTime || 0
-    });
+  // 5. TỰ ĐỘNG LƯU VÀO LOCALSTORAGE
+  const inputs = document.querySelectorAll('.save-input');
+  const checkBoxes = document.querySelectorAll('.save-chk');
 
-    // Nếu trước đó đang phát, tiếp tục phát (Cần tương tác người dùng nếu trình duyệt chặn Autoplay)
-    if (savedState.isPlaying) {
-      player.playVideo();
+  inputs.forEach(input => input.addEventListener('input', saveData));
+  checkBoxes.forEach(chk => chk.addEventListener('change', saveData));
+
+  function saveData() {
+    const uploadedImg = imgPreview.querySelector('img')?.src || null;
+
+    const data = {
+      inputs: Array.from(inputs).map(input => input.value),
+      checkboxes: Array.from(checkBoxes).map(chk => chk.checked),
+      activeDay: document.querySelector('.day-dot.active')?.dataset.day || null,
+      activeMood: document.querySelector('.header-emoji.active')?.dataset.mood || null,
+      waterCount: document.querySelectorAll('.glass-icon.active').length,
+      image: uploadedImg
+    };
+    localStorage.setItem('interactive_planner_data', JSON.stringify(data));
+  }
+
+  // KHÔI PHỤC DỮ LIỆU KHI TẢI TRANG
+  function loadData() {
+    const saved = localStorage.getItem('interactive_planner_data');
+    if (!saved) return;
+
+    const data = JSON.parse(saved);
+
+    if (data.inputs) {
+      inputs.forEach((input, index) => {
+        if (data.inputs[index] !== undefined) input.value = data.inputs[index];
+      });
+    }
+
+    if (data.checkboxes) {
+      checkBoxes.forEach((chk, index) => {
+        if (data.checkboxes[index] !== undefined) chk.checked = data.checkboxes[index];
+      });
+    }
+
+    if (data.activeDay) {
+      dayDots.forEach(d => {
+        if (d.dataset.day === data.activeDay) d.classList.add('active');
+      });
+    }
+
+    if (data.activeMood) {
+      moodEmojis.forEach(e => {
+        if (e.dataset.mood === data.activeMood) e.classList.add('active');
+      });
+    }
+
+    if (data.waterCount) {
+      glasses.forEach((g, idx) => {
+        if (idx < data.waterCount) g.classList.add('active');
+      });
+    }
+
+    if (data.image) {
+      imgPreview.innerHTML = `<img src="${data.image}" alt="Uploaded image">`;
     }
   }
-}
 
-// 5. Cập nhật giao diện UI
-function updateUI(videoId, title, artist) {
-  const songTitle = document.getElementById('song-title');
-  const songArtist = document.getElementById('song-artist');
-  const songCover = document.getElementById('song-cover');
-
-  if (songCover) songCover.src = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
-  if (songTitle) songTitle.textContent = title || "YouTube Audio Track";
-  if (songArtist) songArtist.textContent = artist || `ID: ${videoId}`;
-}
-
-// 6. Cập nhật thanh tiến trình & tự động lưu vị trí phát
-function startProgressBar() {
-  clearInterval(progressInterval);
-  const progressBar = document.getElementById('progress-bar');
-
-  progressInterval = setInterval(() => {
-    if (player && typeof player.getCurrentTime === 'function' && typeof player.getDuration === 'function') {
-      const currentTime = player.getCurrentTime();
-      const duration = player.getDuration();
-      
-      if (duration > 0 && progressBar) {
-        const pct = (currentTime / duration) * 100;
-        progressBar.style.width = pct + '%';
-      }
-
-      // Lưu lại thời gian phát định kỳ (mỗi 2 giây)
-      savePlayerState();
-    }
-  }, 500);
-}
-
-// 7. Lắng nghe sự kiện DOM
-document.addEventListener('DOMContentLoaded', () => {
-  const urlInput = document.getElementById('yt-url-input');
-  const loadBtn = document.getElementById('load-yt-btn');
-  const playPauseBtn = document.getElementById('play-pause-btn');
-  const likeBtn = document.getElementById('like-btn');
-
-  // Load nhạc mới từ URL YouTube
-  if (loadBtn) {
-    loadBtn.addEventListener('click', () => {
-      const url = urlInput.value.trim();
-      const videoId = getYouTubeVideoId(url);
-
-      if (!videoId) {
-        alert("Đường link YouTube không hợp lệ. Vui lòng kiểm tra lại!");
-        return;
-      }
-
-      if (!player) {
-        alert("Hệ thống phát YouTube chưa sẵn sàng. Vui lòng đợi trong giây lát!");
-        return;
-      }
-
-      const title = "YouTube Audio Track";
-      const artist = `ID: ${videoId}`;
-
-      // Phát video mới từ đầu
-      player.loadVideoById(videoId);
-      isPlaying = true;
-      if (playPauseBtn) playPauseBtn.textContent = '⏸';
-
-      updateUI(videoId, title, artist);
-      startProgressBar();
-
-      // Lưu bài nhạc mới vào LocalStorage
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        videoId: videoId,
-        currentTime: 0,
-        isPlaying: true,
-        title: title,
-        artist: artist
-      }));
-    });
-  }
-
-  // Nút Play / Pause
-  if (playPauseBtn) {
-    playPauseBtn.addEventListener('click', () => {
-      if (!player) return;
-
-      if (isPlaying) {
-        player.pauseVideo();
-        playPauseBtn.textContent = '▶';
-        isPlaying = false;
-        clearInterval(progressInterval);
-      } else {
-        player.playVideo();
-        playPauseBtn.textContent = '⏸';
-        isPlaying = true;
-        startProgressBar();
-      }
-      savePlayerState();
-    });
-  }
-
-  // Nút Like
-  if (likeBtn) {
-    likeBtn.addEventListener('click', () => {
-      likeBtn.classList.toggle('liked');
-    });
-  }
+  loadData();
 });
+
+// Hàm Xóa toàn bộ dữ liệu làm lại
+function clearPlanner() {
+  if (confirm("Bạn có chắc chắn muốn xóa hết nội dung để bắt đầu ngày mới không?")) {
+    localStorage.removeItem('interactive_planner_data');
+    location.reload();
+  }
+}

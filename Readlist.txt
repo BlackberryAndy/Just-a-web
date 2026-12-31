@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jay's Melodies Collection</title>
+  <link rel="stylesheet" href="style3.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Top Navigation / Search & User Info -->
+  <header class="top-bar">
+    <div class="search-container">
+      <i class="fa-solid fa-magnifying-glass search-icon"></i>
+      <input type="text" id="searchInput" placeholder="JAY'S LOVE IN MELODIES FOR YOU!" onkeyup="filterPlaylist()" />
+      <button type="button" class="clear-btn" onclick="clearSearch()">X</button>
+    </div>
+
+    <div class="user-profile">
+      <div class="user-info">
+        <span class="user-name">PARK JONGSEONG</span>
+        <span class="user-sub">APRIL 20, 2002</span>
+      </div>
+      <div class="avatar-wrapper">
+        <label for="avatarInput" title="Đổi ảnh đại diện">
+          <img id="userAvatar" src="https://placehold.co/60x60?text=Avatar" alt="Avatar" />
+        </label>
+        <input type="file" id="avatarInput" accept="image/*" style="display:none;" onchange="loadAvatar(event)" />
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-content">
+    
+    <!-- Bên trái: Đĩa nhạc xoay -->
+    <section class="vinyl-section">
+      <div class="vinyl-container">
+        <div class="vinyl-record playing" id="vinylRecord">
+          <div class="vinyl-center">
+            <label for="vinylImgInput" title="Tự thêm hình đĩa nhạc">
+              <img id="vinylCenterImg" src="https://placehold.co/80x80?text=Vinyl" alt="Vinyl Center" />
+            </label>
+            <input type="file" id="vinylImgInput" accept="image/*" style="display:none;" onchange="loadVinylImg(event)" />
+          </div>
+        </div>
+      </div>
+      <div class="vinyl-controls">
+        <button type="button" id="pauseBtn" onclick="toggleSpin(false)"><i class="fa-solid fa-pause"></i></button>
+        <button type="button" id="playBtn" onclick="toggleSpin(true)"><i class="fa-solid fa-play"></i></button>
+      </div>
+    </section>
+
+    <!-- Ở giữa: Khung hiển thị ảnh chính (Paste / Input) -->
+    <section class="main-image-section">
+      <div class="image-box" id="imageBox">
+        <img id="mainDisplayImg" src="" alt="Main Display" style="display:none;" />
+        <div class="placeholder-text" id="placeholderText">
+          <i class="fa-solid fa-image fa-2x"></i>
+          <p>Bấm để chọn ảnh, hoặc dán (Ctrl + V) ảnh vào đây</p>
+        </div>
+        <input type="file" id="mainImgInput" accept="image/*" style="display:none;" onchange="loadMainImage(event)" />
+      </div>
+    </section>
+
+    <!-- Bên phải: Danh sách Playlist & Thêm bài/truyện -->
+    <section class="playlist-section">
+      <h2>PLAYLIST!</h2>
+      
+      <div class="playlist-list" id="playlistContainer">
+        <!-- Item 1 -->
+        <div class="playlist-item">
+          <label class="item-img-upload" title="Bấm để đổi ảnh">
+            <img class="item-thumb" src="https://placehold.co/50x50?text=Song" alt="thumb" />
+            <input type="file" accept="image/*" style="display:none;" onchange="loadItemThumb(event, this)" />
+          </label>
+          <div class="item-info">
+            <h4 class="item-title">whodunit</h4>
+            <p class="item-sub">JAY x GLAY</p>
+          </div>
+          <div class="item-quote">
+            "THE TIME GOES ON, BUT LIFE IS SHORT AND THE MORE YOU GET, THE MORE YOU FEEL IT"
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="playlist-item">
+          <label class="item-img-upload" title="Bấm để đổi ảnh">
+            <img class="item-thumb" src="https://placehold.co/50x50?text=Song" alt="thumb" />
+            <input type="file" accept="image/*" style="display:none;" onchange="loadItemThumb(event, this)" />
+          </label>
+          <div class="item-info">
+            <h4 class="item-title">DRY FLOWER</h4>
+            <p class="item-sub">JAY x YUURI (COVER)</p>
+          </div>
+          <div class="item-quote">
+            "MAYBE YOU WERE NOT THE ONE THAT I WAS LOOKING FOR BUT YOU CAN'T MAKE ME CRY FOR YOU ANYMORE"
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="playlist-item">
+          <label class="item-img-upload" title="Bấm để đổi ảnh">
+            <img class="item-thumb" src="https://placehold.co/50x50?text=Song" alt="thumb" />
+            <input type="file" accept="image/*" style="display:none;" onchange="loadItemThumb(event, this)" />
+          </label>
+          <div class="item-info">
+            <h4 class="item-title">ALWAYS</h4>
+            <p class="item-sub">JAY (COVER)</p>
+          </div>
+          <div class="item-quote">
+            "I'LL BE THERE FOREVER AND A DAY, ALWAYS"
+          </div>
+        </div>
+      </div>
+
+      <!-- Khung thêm tùy ý link/tên truyện/tác giả -->
+      <div class="add-item-card">
+        <button type="button" class="add-btn" onclick="addNewItem()"><i class="fa-solid fa-plus"></i></button>
+        <div class="inputs">
+          <input type="text" id="newTitle" placeholder="Tên bài hát / truyện..." />
+          <input type="text" id="newSub" placeholder="Tác giả / Link..." />
+          <input type="text" id="newQuote" placeholder="Dòng đánh giá / Trích dẫn..." />
+        </div>
+      </div>
+
+      <!-- Đánh giá bằng sao -->
+      <div class="rating-container">
+        <div class="stars" id="starRating">
+          <span onclick="setRating(1)">★</span>
+          <span onclick="setRating(2)">★</span>
+          <span onclick="setRating(3)">★</span>
+          <span onclick="setRating(4)">★</span>
+          <span onclick="setRating(5)">★</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Trang Home nhãn góc trái dưới -->
+  <footer class="home-tag">
+    <h1>Home</h1>
+  </footer>
+
+  <script src="script3.js"></script>
+</body>
+</html>

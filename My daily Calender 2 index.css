@@ -1,0 +1,200 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    background:#ef6aa3;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:30px;
+
+    font-family:Poppins,sans-serif;
+
+}
+
+.container{
+
+    width:1300px;
+    height:850px;
+
+    background:#fff;
+
+    border-radius:35px;
+
+    padding:25px;
+
+    display:grid;
+
+    grid-template-columns:repeat(12,1fr);
+
+    grid-template-rows:390px 1fr;
+
+    gap:25px;
+
+}
+
+.hero{
+
+    grid-column:1/-1;
+
+    position:relative;
+
+    border-radius:35px;
+
+    overflow:hidden;
+
+    background:#d6d6d6;
+
+}
+
+.hero::before{
+
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:#ccc;
+
+}
+
+.navbar{
+
+    position:absolute;
+
+    top:20px;
+    left:20px;
+    right:20px;
+
+    display:flex;
+
+    justify-content:space-between;
+    align-items:center;
+
+    z-index:2;
+
+}
+
+.logo{
+
+    width:55px;
+    height:55px;
+
+    border-radius:50%;
+
+    background:white;
+
+}
+
+.navbar ul{
+
+    display:flex;
+
+    gap:12px;
+
+    list-style:none;
+
+    background:white;
+
+    padding:12px 18px;
+
+    border-radius:999px;
+
+}
+
+.navbar li{
+
+    padding:8px 18px;
+
+    border-radius:999px;
+
+    font-size:15px;
+
+}
+
+.active{
+
+    background:#f06da4;
+    color:white;
+
+}
+
+.phone{
+
+    width:200px;
+    height:55px;
+
+    background:white;
+
+    border-radius:999px;
+
+}
+
+.hero-text{
+
+    position:absolute;
+
+    right:40px;
+    bottom:35px;
+
+    text-align:right;
+
+    color:white;
+
+}
+
+.hero-text h2{
+
+    font-size:22px;
+    font-weight:400;
+
+    letter-spacing:2px;
+
+}
+
+.hero-text h1{
+
+    margin-top:10px;
+
+    font-family:"Zen Dots",sans-serif;
+
+    font-size:72px;
+
+    line-height:1;
+
+}
+
+.about{
+
+    grid-column:1/4;
+
+    border-radius:30px;
+
+    background:#f7f7f7;
+
+}
+
+.speciality{
+
+    grid-column:4/8;
+
+    border-radius:30px;
+
+    background:#f7f7f7;
+
+}
+
+.news{
+
+    grid-column:8/13;
+
+    border-radius:30px;
+
+    background:#f7f7f7;
+
+}
