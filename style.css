@@ -1,25 +1,27 @@
 /* ==========================================
-   RESET & SYSTEM VARIABLES (Tone Vàng - Trắng)
+   RESET & SYSTEM VARIABLES (Tone Vàng - Đen - Trắng)
    ========================================== */
 :root {
-  --bg-page: url("https://i.pinimg.com/1200x/af/6b/8a/af6b8afd985e3afee84c5190ab9a0707.jpg");       /* Màu nền trang ngoài cùng */
-  --bg-card: #000000CC; /* khoảng 60% */
+  --bg-page: url("https://i.pinimg.com/1200x/af/6b/8a/af6b8afd985e3afee84c5190ab9a0707.jpg");
+  --bg-fallback: #1a1815;     /* Màu nền dự phòng khi ảnh chưa kịp tải */
+  --bg-card: #000000CC;       /* Đen trong suốt (~80%) */
   --primary-yellow: #e6a100;  /* Màu vàng chủ đạo */
   --secondary-yellow: #fce282;/* Vàng nhạt / Highlight */
-  --accent-yellow: #d18f00;   /* Vàng đậm cho Hover */
-  --text-dark: #2c2925;      /* Màu chữ tối */
-  --text-light: #ffffff;     /* Màu chữ sáng */
-  --text-muted: #8c8273;     /* Màu chữ phụ */
-  --border-light: #f0e6d2;   /* Đường phân cách */
-  
+  --accent-yellow: #c78500;   /* Vàng đậm cho Hover */
+  --text-dark: #2c2925;       /* Màu chữ tối trên nền sáng */
+  --text-light: #ffffff;      /* Màu chữ sáng */
+  --text-muted-dark: #d6cfc4; /* Màu chữ phụ trên nền tối (dễ đọc hơn) */
+  --text-muted-light: #5c554c;/* Màu chữ phụ trên nền sáng */
+  --border-light: #f0e6d2;    /* Đường phân cách */
+
   --radius-outer: 32px;
   --radius-inner: 24px;
 
   /* Hệ thống bóng đổ (Shadow System) */
   --shadow-soft: 0 10px 25px rgba(0, 0, 0, 0.08);
-  --shadow-medium: 0 12px 30px rgba(44, 41, 37, 0.12);
-  --shadow-hover: 0 18px 36px rgba(0, 0, 0, 0.18);
-  --shadow-img: 0 8px 20px rgba(0, 0, 0, 0.15);
+  --shadow-medium: 0 12px 30px rgba(44, 41, 37, 0.16);
+  --shadow-hover: 0 18px 36px rgba(0, 0, 0, 0.22);
+  --shadow-img: 0 8px 20px rgba(0, 0, 0, 0.18);
 }
 
 * {
@@ -29,7 +31,18 @@
   font-family: 'Montserrat', sans-serif;
 }
 
+/* Chống trình duyệt điện thoại tự ý phóng to chữ (Font Boosting) */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html, body {
+  min-width: 1020px; /* Khớp chính xác: 980px container + 40px padding 2 bên */
+}
+
 body {
+  background-color: var(--bg-fallback);
   background-image: var(--bg-page);
   background-size: cover;
   background-position: center;
@@ -41,17 +54,31 @@ body {
   padding: 20px;
 }
 
+/* Ẩn YouTube Player an toàn cho cả máy tính & điện thoại */
+.yt-hidden-player {
+  position: fixed;
+  width: 200px;
+  height: 200px;
+  left: -9999px;
+  top: -9999px;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
 /* ==========================================
    LAYOUT CONTAINER
    ========================================== */
 .site-container {
-  width: 100%;
-  max-width: 980px;
+  width: 980px;
+  min-width: 980px;
   background-color: var(--bg-card);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--radius-outer);
   padding: 28px;
-  /* Bóng đổ lớn cho toàn bộ Container chính */
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
   position: relative;
 }
 
@@ -61,7 +88,7 @@ body {
    ========================================== */
 .top-hero-card {
   background-color: var(--primary-yellow);
-  background-image: linear-gradient(rgba(230, 161, 0, 0.45), rgba(230, 161, 0, 0.45)), 
+  background-image: linear-gradient(rgba(230, 161, 0, 0.45), rgba(230, 161, 0, 0.45)),
                     url('https://i.pinimg.com/1200x/af/6b/8a/af6b8afd985e3afee84c5190ab9a0707.jpg');
   background-size: cover;
   background-position: center;
@@ -72,17 +99,14 @@ body {
   flex-direction: column;
   justify-content: space-between;
   position: relative;
-  
-  /* Đổ bóng cho Hero Card */
-  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.15));
 
   /* Đường khoét góc trái dưới */
   clip-path: polygon(
-    0 0, 
-    100% 0, 
-    100% 100%, 
-    32% 100%, 
-    32% 82%, 
+    0 0,
+    100% 0,
+    100% 100%,
+    32% 100%,
+    32% 82%,
     0 82%
   );
 }
@@ -100,7 +124,7 @@ body {
   border-radius: 20px;
   display: flex;
   align-items: center;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
 
 .logo-placeholder {
@@ -116,29 +140,31 @@ body {
   border-radius: 30px;
   display: flex;
   gap: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .nav-btn {
   text-decoration: none;
   font-size: 13px;
   font-weight: 600;
-  color: var(--text-muted);
+  color: var(--text-muted-dark);
   padding: 6px 16px;
   border-radius: 20px;
-  transition: all 0.3s ease;
+  white-space: nowrap;
+  transition: all 0.25s ease;
 }
 
-.nav-btn.active, .nav-btn:hover {
+.nav-btn.active,
+.nav-btn:hover {
   background-color: #f7bb25;
   color: var(--text-light);
-  box-shadow: 0 3px 8px rgba(230, 161, 0, 0.4);
+  box-shadow: 0 3px 10px rgba(230, 161, 0, 0.45);
 }
 
 .contact-info {
   text-align: right;
   color: var(--text-light);
-  text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
 }
 
 .phone-number {
@@ -148,8 +174,8 @@ body {
 }
 
 .phone-sub {
-  font-size: 10px;
-  opacity: 0.9;
+  font-size: 11px;
+  opacity: 0.92;
 }
 
 /* Hero Content (Tiêu đề lớn góc phải) */
@@ -157,13 +183,14 @@ body {
   text-align: right;
   color: var(--text-light);
   margin-bottom: 20px;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
 }
 
 .hero-subtitle {
   font-size: 18px;
   letter-spacing: 1px;
   font-weight: 600;
+  margin-bottom: 4px;
 }
 
 .hero-title {
@@ -171,7 +198,7 @@ body {
   font-weight: 800;
   letter-spacing: 4px;
   text-transform: uppercase;
-  line-height: 1;
+  line-height: 1.05;
 }
 
 /* ==========================================
@@ -199,26 +226,26 @@ body {
 .left-column {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .description-text {
-  font-size: 12px;
-  color: var(--text-muted);
+  font-size: 12.5px;
+  color: var(--text-muted-dark);
   line-height: 1.6;
   margin-bottom: 16px;
 }
 
-/* Tối ưu khung ảnh lớn để trang không bị rỗng */
 .image-box-large {
   width: 100%;
-  height: 580px; /* Tăng chiều cao để không không bị trống không gian */
+  height: 580px;
+  background-color: #24201b;
   background-image: url("https://i.pinimg.com/1200x/6e/5f/a5/6e5fa5c0710c15d75cbdd2199a5050d2.jpg");
-  background-size: cover;       /* Ảnh phủ kín khung */
-    background-position: center;  /* Căn giữa */
-    background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   border-radius: var(--radius-inner);
   border: 7px dashed var(--secondary-yellow);
-  /* Bóng đổ cho ảnh lớn */
   box-shadow: var(--shadow-medium);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -234,6 +261,7 @@ body {
   flex-direction: column;
   gap: 20px;
   padding-top: 75px; /* Đẩy nội dung xuống khớp góc cắt */
+  min-width: 0;
 }
 
 /* ==========================================
@@ -244,12 +272,11 @@ body {
   align-items: center;
   gap: 20px;
   background: #ffffff;
-  border: 2px solid #2c2925;
+  border: 2px solid var(--text-dark);
   border-radius: 24px;
   padding: 20px;
   width: 100%;
   margin: 10px 0 20px 0;
-  /* Bóng đổ hiệu ứng nổi cho player */
   box-shadow: var(--shadow-medium);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -263,11 +290,11 @@ body {
   width: 130px;
   height: 130px;
   min-width: 130px;
-  border: 3px solid #2c2925;
+  flex-shrink: 0;
+  border: 3px solid var(--text-dark);
   border-radius: 20px;
   overflow: hidden;
-  background: #f0f0f0;
-  /* Bóng đổ nhẹ cho ảnh bìa nhạc */
+  background: #222;
   box-shadow: var(--shadow-img);
 }
 
@@ -275,10 +302,12 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 
 .player-content {
   flex: 1;
+  min-width: 0; /* Quan trọng: Chống tên bài hát dài làm vỡ bố cục Flex */
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -288,76 +317,104 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  gap: 10px;
+}
+
+.song-info {
+  flex: 1;
+  min-width: 0;
 }
 
 .song-info h3 {
   font-size: 16px;
   font-weight: 700;
-  color: #2c2925;
+  color: var(--text-dark);
   margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .song-info p {
   font-size: 12px;
-  color: #777;
+  color: #666;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .btn-like {
   background: none;
   border: none;
   font-size: 20px;
+  line-height: 1;
+  flex-shrink: 0;
   cursor: pointer;
   color: #ccc;
-  transition: 0.2s;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-like:hover {
+  transform: scale(1.15);
 }
 
 .btn-like.liked {
   color: #e74c3c;
+  transform: scale(1.1);
 }
 
 /* Ô nhập Link YouTube */
 .youtube-input-group {
   display: flex;
-  gap: 6px;
+  gap: 8px;
 }
 
 .youtube-input-group input {
   flex: 1;
-  border: 1px solid #ccc;
+  min-width: 0;
+  border: 1.5px solid #d4d4d4;
   border-radius: 12px;
-  padding: 6px 10px;
-  font-size: 11px;
+  padding: 7px 12px;
+  font-size: 12px;
+  color: var(--text-dark);
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .youtube-input-group input:focus {
   border-color: var(--primary-yellow);
+  box-shadow: 0 0 0 3px rgba(230, 161, 0, 0.15);
 }
 
 .youtube-input-group button {
-  background: #2c2925;
+  background: var(--text-dark);
   color: #fff;
   border: none;
   border-radius: 12px;
-  padding: 6px 12px;
-  font-size: 11px;
+  padding: 7px 14px;
+  font-size: 12px;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-  transition: transform 0.2s, background 0.2s;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .youtube-input-group button:hover {
-  background: var(--accent-yellow);
+  background-color: var(--accent-yellow);
   transform: translateY(-1px);
+}
+
+.youtube-input-group button:active {
+  transform: translateY(0);
 }
 
 /* Thanh Tiến Trình */
 .progress-bar-container {
   width: 100%;
-  height: 6px;
-  background: #e0e0e0;
+  height: 8px;
+  background: #e2e2e2;
   border-radius: 10px;
   overflow: hidden;
   cursor: pointer;
@@ -366,8 +423,9 @@ body {
 .progress-bar {
   width: 0%;
   height: 100%;
-  background: #2c2925;
-  transition: width 0.3s ease;
+  background: linear-gradient(90deg, var(--primary-yellow), var(--text-dark));
+  border-radius: 10px;
+  transition: width 0.2s linear;
 }
 
 /* Nút Điều Khiển */
@@ -383,25 +441,37 @@ body {
   border: none;
   font-size: 16px;
   cursor: pointer;
-  color: #2c2925;
-  transition: transform 0.2s ease;
+  color: var(--text-dark);
+  padding: 4px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .ctrl-btn:hover {
   transform: scale(1.2);
 }
 
+.ctrl-btn:active {
+  transform: scale(0.95);
+}
+
 .play-main-btn {
-  background: #2c2925;
+  background: var(--text-dark);
   color: #fff;
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 14px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.play-main-btn:hover {
+  background-color: var(--primary-yellow);
+  transform: scale(1.08);
 }
 
 /* ==========================================
@@ -417,11 +487,10 @@ body {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 12px;
+  padding: 12px 14px;
   border-radius: 16px;
-  background-color: rgba(255, 255, 255, 0.6);
+  background-color: rgba(255, 255, 255, 0.9);
   border: 1px solid var(--border-light);
-  /* Bóng nhẹ cho từng mục danh bạ */
   box-shadow: var(--shadow-soft);
   transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
@@ -437,12 +506,12 @@ body {
   width: 55px;
   height: 55px;
   min-width: 55px;
+  flex-shrink: 0;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 14px;
-  /* Bóng đổ riêng cho các icon/avatar nhỏ */
   box-shadow: var(--shadow-img);
 }
 
@@ -450,28 +519,34 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 
 /* Định dạng các đường link */
 .thumb-link {
   display: block;
   text-decoration: none;
+  flex-shrink: 0;
 }
 
 .contact-link {
-  color: var(--primary-yellow);
+  color: var(--accent-yellow);
   font-weight: 700;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .contact-link:hover {
-  color: var(--accent-yellow);
+  color: var(--primary-yellow);
   text-decoration: underline;
 }
 
+.news-text {
+  min-width: 0;
+}
+
 .news-text p {
-  font-size: 12px;
-  color: var(--text-muted);
-  line-height: 1.5;
+  font-size: 12.5px;
+  color: var(--text-muted-light);
+  line-height: 1.55;
 }
